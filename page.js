@@ -17,10 +17,11 @@ $('places').innerHTML = [
 ].map((q) => pic(...q)).join('');
 $('acts').innerHTML = [
   ['drive', 'Driving a muscle car through town', 'Drive around', 'Take nearly any car, pickup, motorcycle or bicycle. Friends can ride along.'],
-  ['football', 'A night football game under the lights', 'Friday night football', 'Watch from the sideline or join in. The lights come on at seven.'],
+  ['football', 'A night football game under the lights', 'Friday night football', 'Play any open position on either side, with full teams, or watch from the bleachers. The lights come on at seven.'],
   ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, birds on the wires, hawks over the piles, ponds and back roads.'],
 ].map(([f, alt, t, s]) => `<div><figure class="clip"><video data-v="${f}" muted loop playsinline preload="none" poster="media/${f}.jpg" aria-label="${alt}"><source src="media/${f}.mp4" type="video/mp4"></video></figure><h3>${t}</h3><p>${s}</p></div>`).join('');
 $('screens').innerHTML = [['people', 'The list of people in town', 'Who’s in town'], ['map', 'The town map seen from above', 'Pick any spot on the map and go there'], ['memory', 'Writing a memory with a picture at a building', 'Saving a memory (this one is an example)']].map((q) => pic(...q)).join('');
+$('faces').innerHTML = [['make-clothes', 'The character screen with a young man in a plaid shirt and dozens of tops to choose from', 'Pick the clothes'], ['make-hair', 'The character screen with a young woman in a letter jacket and a page of hairstyles', 'Pick the hair'], ['make-face', 'The character screen with an older man in overalls and sliders for his face', 'Shape the face']].map((q) => pic(...q)).join('');
 $('phones').innerHTML = [['phone-street', 'In front of the high school on a phone'], ['phone-drive', 'Driving on a phone'], ['phone-pile', 'On a chat pile on a phone']].map(([f, alt]) => pic(f, alt, '')).join('');
 $('keys').innerHTML = [['W A S D or arrows', 'Walk or drive'], ['Mouse', 'Look around'], ['Shift, Space', 'Run, jump'], ['E', 'Get in a car, or talk'], ['C', 'Slide down a chat pile'], ['R', 'Join a race or the football game'], ['Enter', 'Chat'], ['Tab', 'See who’s in town'], ['B', 'Map'], ['M', 'Save a memory'], ['Esc', 'Menu']].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
 
