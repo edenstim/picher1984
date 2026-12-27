@@ -7,21 +7,22 @@ $('places').innerHTML = [
   ['chat', 'A huge chat pile rising behind the trees', 'The chat piles', 'full'],
   ['koronis', 'Koronis Drug on Connell, with its sign out over the sidewalk', 'Koronis Drug'],
   ['betty', 'The white frame Betty’s Dairy Inn with its ice cream cone and sign', 'Betty’s Dairy Inn'],
+  ['wall', 'A tall chat pile with one side dug away, showing layers of gravel, gullies and a pinnacle on the rim', 'The south Connell pile, looking west', 'full'],
   ['fuzzy', 'Fuzzy’s, a tin building with wagon wheels out front', 'Fuzzy’s'],
   ['lion', 'Lion Supply on Main Street with a bottle machine by the door', 'Lion Supply'],
   ['pile', 'View over the town from the top of the tallest chat pile', 'From the top of the pile', 'full'],
   ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
   ['tower', 'The white Picher water tower beside a pond', 'The water tower'],
-  ['birds', 'Crows sitting on a power line over a street, with a chat pile behind', 'Crows on the wire', 'full'],
+  ['flock', 'A big flock of blackbirds wheeling in the evening sky over town, with chat piles behind', 'Blackbirds over town in the fall', 'full'],
   ['home', 'A brick house on the left and chat piles rising past the end of the street', 'Home', 'full'],
 ].map((q) => pic(...q)).join('');
 $('acts').innerHTML = [
   ['drive', 'Driving a muscle car through town', 'Drive around', 'Take nearly any car, pickup, motorcycle or bicycle. Friends can ride along and change the radio station.'],
   ['football', 'A night football game under the lights', 'Friday night football', 'Play any open position on either side, with full teams, or watch from the bleachers. The lights come on at seven.'],
-  ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, birds on the wires, hawks over the piles, ponds and back roads.'],
+  ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, flocks of blackbirds overhead, hawks over the piles, ponds and back roads.'],
   ['', 'Two friends eating at the D&amp;D Drive-In', 'Eat at D&amp;D', 'Have a burger, an ice cream cone or a bottle of pop with friends.', 'eat'],
   ['', 'Shooting baskets outside the school', 'Baskets, pool and arcade games', 'Shoot baskets by the school, or play eight ball and two arcade machines at the pool hall. The town keeps the best scores.', 'hoop'],
-  ['', 'A car with its lights on in the evening', 'Cruise with the radio on', 'Every car radio has three made-up stations. For real 80s music, a small window plays a list from YouTube.', 'cruise'],
+  ['', 'A car with its lights on in the evening', 'Cruise with the radio on', 'Every car radio has three stations with twelve songs written for the town. For real 80s music, a small window plays a list from YouTube.', 'cruise'],
 ].map(([f, alt, t, s, still]) => still ? `<div><figure><button class="see" type="button"><img src="media/${still}.jpg" alt="${alt}" loading="lazy" width="1600" height="900"></button></figure><h3>${t}</h3><p>${s}</p></div>` : `<div><figure class="clip"><video data-v="${f}" muted loop playsinline preload="none" poster="media/${f}.jpg" aria-label="${alt}"><source src="media/${f}.mp4" type="video/mp4"></video></figure><h3>${t}</h3><p>${s}</p></div>`).join('');
 $('feasts').innerHTML = [['halloween', 'Trick-or-treaters dressed as a witch, a robot, a pumpkin and a ghost in front of a porch', 'Halloween'], ['xmas', 'A brick house in the snow with Christmas lights along the roof', 'Christmas'], ['fourth', 'Fireworks over a chat pile', 'Fourth of July']].map((q) => pic(...q)).join('');
 $('screens').innerHTML = [['people', 'The list of people in town', 'Who’s in town'], ['map', 'The town map seen from above', 'Pick any spot on the map and go there'], ['memory', 'Writing a memory with a picture at a building', 'Saving a memory (this one is an example)'], ['photo', 'A group photo of eight people in front of the high school', 'A group photo'], ['crowd', 'A big crowd standing around outside', 'A test with 100 made-up players']].map((q) => pic(...q)).join('');
