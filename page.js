@@ -12,12 +12,13 @@ $('places').innerHTML = [
   ['pile', 'View over the town from the top of the tallest chat pile', 'From the top of the pile', 'full'],
   ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
   ['tower', 'The white Picher water tower beside a pond', 'The water tower'],
+  ['birds', 'Crows sitting on a power line over a street, with a chat pile behind', 'Crows on the wire', 'full'],
   ['home', 'A brick house on the left and chat piles rising past the end of the street', 'Home', 'full'],
 ].map((q) => pic(...q)).join('');
 $('acts').innerHTML = [
   ['drive', 'Driving a muscle car through town', 'Drive around', 'Take nearly any car, pickup, motorcycle or bicycle. Friends can ride along.'],
   ['football', 'A night football game under the lights', 'Friday night football', 'Watch from the sideline or join in. The lights come on at seven.'],
-  ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, ponds, back roads and old mill footings.'],
+  ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, birds on the wires, hawks over the piles, ponds and back roads.'],
 ].map(([f, alt, t, s]) => `<div><figure class="clip"><video data-v="${f}" muted loop playsinline preload="none" poster="media/${f}.jpg" aria-label="${alt}"><source src="media/${f}.mp4" type="video/mp4"></video></figure><h3>${t}</h3><p>${s}</p></div>`).join('');
 $('screens').innerHTML = [['people', 'The list of people in town', 'Who’s in town'], ['map', 'The town map seen from above', 'Pick any spot on the map and go there'], ['memory', 'Writing a memory with a picture at a building', 'Saving a memory (this one is an example)']].map((q) => pic(...q)).join('');
 $('phones').innerHTML = [['phone-street', 'In front of the high school on a phone'], ['phone-drive', 'Driving on a phone'], ['phone-pile', 'On a chat pile on a phone']].map(([f, alt]) => pic(f, alt, '')).join('');
