@@ -5,7 +5,7 @@ $('places').innerHTML = [
   ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
   ['pool', 'The pool hall on Connell with the car wash past the corner', 'Pool hall and car wash'],
   ['chat', 'A huge chat pile rising behind the trees', 'The chat piles', 'full'],
-  ['koronis', 'Koronis Drug and the stores beside it on Connell', 'Koronis Drug'],
+  ['koronis', 'Koronis Drug on Connell, with its sign out over the sidewalk', 'Koronis Drug'],
   ['betty', 'The white frame Betty’s Dairy Inn with its ice cream cone and sign', 'Betty’s Dairy Inn'],
   ['fuzzy', 'Fuzzy’s, a tin building with wagon wheels out front', 'Fuzzy’s'],
   ['lion', 'Lion Supply on Main Street with a bottle machine by the door', 'Lion Supply'],
