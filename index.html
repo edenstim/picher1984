@@ -24,7 +24,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header><a class="name" href="#top">Picher 1984</a><nav aria-label="Page sections"><a href="#town">Town</a><a href="#do">Things to do</a><a href="#reunion">Reunion</a><a href="#play">How to play</a></nav></header>
+<header><a class="name" href="#top">Picher 1984</a><nav aria-label="Page sections"><a href="#town">Town</a><a href="#do">Things to do</a><a href="#holidays">Holidays</a><a href="#reunion">Reunion</a><a href="#play">How to play</a></nav></header>
 <main id="main">
 <section class="first" id="top">
   <div class="say">
@@ -57,20 +57,29 @@
   <div class="acts" id="acts"></div>
 </section>
 
+<section class="scene" id="holidays">
+  <video data-v="parade" muted loop playsinline preload="none" poster="media/parade.jpg" aria-label="The school band in red marching past the D&amp;D Drive-In in the homecoming parade"><source src="media/parade.mp4" type="video/mp4"></video>
+  <div class="over"><h2>Homecoming and holidays</h2><p>Homecoming brings a parade, the band at halftime and a queen and king the players vote for. Each holiday comes around as the town’s seasons turn.</p></div>
+</section>
+<section class="wall three-up" id="feasts" aria-label="Holidays in town"></section>
+
 <section class="page" id="you">
-  <div class="half"><h2>Come as you were</h2><p>Set your age, build and face, then pick the hair and clothes. Feathered hair, mullets, perms, letter jackets, boot-cut jeans and acid wash are all in there. Come as you are now, or as you were in 1984.</p></div>
+  <div class="half"><h2>Come as you were</h2><div><p>Set your age, build and face, then pick the hair and clothes. Feathered hair, mullets, perms, letter jackets, parachute pants, jams and acid wash are all in there. Come as you are now, or as you were in 1984.</p><p><b>Or start from a picture.</b> Choose a photo of yourself, mark the eyes, nose, mouth and chin, and the game shapes a face to match. The photo stays on your own phone or computer. It’s never sent anywhere.</p></div></div>
   <div class="screens" id="faces"></div>
 </section>
 
 <section class="scene" id="reunion">
   <video data-v="friends" muted loop playsinline preload="none" poster="media/friends.jpg" aria-label="Players standing in groups talking in front of the high school, with speech bubbles over their heads"><source src="media/friends.mp4" type="video/mp4"></video>
-  <div class="over"><h2>See who’s in town</h2><p>Everybody shares the same town at the same time. Look for people by name, class year or the street they lived on. Talk to the whole town, or only to those near you.</p></div>
+  <div class="over"><h2>See who’s in town</h2><p>Everybody shares the same town at the same time, with room for 100 people at once. Look for people by name, class year or the street they lived on. Talk to the whole town, or only to those near you.</p></div>
 </section>
 <section class="page">
   <div class="three">
-    <div><h3>Talk</h3><p>Type to people nearby or to the whole town. Wave, dance or sit down a while.</p></div>
+    <div><h3>Talk</h3><p>Type to people nearby or to the whole town. Wave, dance, sit down a while, or eat a burger together at D&amp;D.</p></div>
     <div><h3>Plan a get-together</h3><p>Pick a place, a day and a time. Everybody sees it in their own time zone.</p></div>
-    <div><h3>Leave a memory</h3><p>Stand where it happened, write what you remember and add your own pictures.</p></div>
+    <div><h3>Leave a memory</h3><p>Stand where it happened, write what you remember and add your own pictures. A trail leads from one memory to the next.</p></div>
+    <div><h3>Take a group photo</h3><p>Line up in front of the school, look at the camera, and everybody gets a copy to save.</p></div>
+    <div><h3>Find your class</h3><p>Every class year has its own page. Houses do too, so you can say which one your family lived in.</p></div>
+    <div><h3>Remember those we’ve lost</h3><p>Add a name and a few words to the remembrance wall.</p></div>
   </div>
   <div class="screens" id="screens"></div>
 </section>
@@ -107,7 +116,7 @@
   </div></div>
 </section>
 </main>
-<footer><p><a href="mailto:support@picher1984.com">support@picher1984.com</a></p><p>A home-made project to remember Picher, Oklahoma. It is not connected to any city, tribe, school or government agency. All pictures and clips were taken in the game.</p><p>Aerial photos and terrain: U.S. Geological Survey. Map data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Surfaces and skies: Poly Haven and ambientCG. People: Microsoft Rocketbox and MakeHuman, with clothes and hair by its community.</p></footer>
+<footer><p><a href="mailto:support@picher1984.com">support@picher1984.com</a></p><p>A home-made project to remember Picher, Oklahoma. It is not connected to any city, tribe, school or government agency. All pictures and clips were taken in the game.</p><p>Aerial photos and terrain: U.S. Geological Survey. Map data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Surfaces and skies: Poly Haven and ambientCG. People: Microsoft Rocketbox and MakeHuman, with clothes and hair by its community. Most sounds were made with ElevenLabs.</p></footer>
 <dialog id="big" aria-label="Larger picture"><button id="shut" type="button">Close</button><div id="bigbox"></div><p id="bigsay"></p></dialog>
 <script src="page.js"></script>
 </body>
