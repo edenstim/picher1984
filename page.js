@@ -1,0 +1,40 @@
+{
+const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
+$('places').innerHTML = [
+  ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
+  ['pool', 'The pool hall on Connell with the car wash past the corner', 'Pool hall and car wash'],
+  ['chat', 'A huge chat pile rising behind the trees', 'The chat piles', 'full'],
+  ['koronis', 'Koronis Drug and the stores beside it on Connell', 'Koronis Drug'],
+  ['betty', 'The white frame Betty’s Dairy Inn with its ice cream cone and sign', 'Betty’s Dairy Inn'],
+  ['fuzzy', 'Fuzzy’s, a tin building with wagon wheels out front', 'Fuzzy’s'],
+  ['lion', 'Lion Supply on Main Street with a bottle machine by the door', 'Lion Supply'],
+  ['pile', 'View over the town from the top of the tallest chat pile', 'From the top of the pile', 'full'],
+  ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
+  ['tower', 'The white Picher water tower beside a pond', 'The water tower'],
+  ['home', 'A brick house on the left and chat piles rising past the end of the street', 'Home', 'full'],
+].map((q) => pic(...q)).join('');
+$('acts').innerHTML = [
+  ['drive', 'Driving a muscle car through town', 'Drive around', 'Take nearly any car, pickup, motorcycle or bicycle. Friends can ride along.'],
+  ['football', 'A night football game under the lights', 'Friday night football', 'Watch from the sideline or join in. The lights come on at seven.'],
+  ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, ponds, back roads and old mill footings.'],
+].map(([f, alt, t, s]) => `<div><figure class="clip"><video data-v="${f}" muted loop playsinline preload="none" poster="media/${f}.jpg" aria-label="${alt}"><source src="media/${f}.mp4" type="video/mp4"></video></figure><h3>${t}</h3><p>${s}</p></div>`).join('');
+$('screens').innerHTML = [['people', 'The list of people in town', 'Who’s in town'], ['map', 'The town map seen from above', 'Pick any spot on the map and go there'], ['memory', 'Writing a memory with a picture at a building', 'Saving a memory (this one is an example)']].map((q) => pic(...q)).join('');
+$('phones').innerHTML = [['phone-street', 'In front of the high school on a phone'], ['phone-drive', 'Driving on a phone'], ['phone-pile', 'On a chat pile on a phone']].map(([f, alt]) => pic(f, alt, '')).join('');
+$('keys').innerHTML = [['W A S D or arrows', 'Walk or drive'], ['Mouse', 'Look around'], ['Shift, Space', 'Run, jump'], ['E', 'Get in a car, or talk'], ['C', 'Slide down a chat pile'], ['R', 'Join a race or the football game'], ['Enter', 'Chat'], ['Tab', 'See who’s in town'], ['B', 'Map'], ['M', 'Save a memory'], ['Esc', 'Menu']].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+const looks = [['fall', 'Fall day', 'The high school on a clear fall afternoon'], ['night', 'Night', 'The high school at night'], ['storm', 'Thunderstorm', 'The high school in a thunderstorm'], ['snow', 'Snow', 'The high school in the snow'], ['spring', 'Spring', 'The high school on a spring morning']];
+$('frames').innerHTML = looks.map(([f, , alt], i) => `<img src="media/look-${f}.jpg" alt="${alt}" class="${i ? '' : 'on'}" ${i ? 'aria-hidden="true" ' : ''}loading="lazy">`).join('');
+$('pick').innerHTML = looks.map(([, t], i) => `<button type="button" aria-pressed="${!i}">${t}</button>`).join('');
+$('pick').onclick = (e) => { const all = [...$('pick').children], n = all.indexOf(e.target.closest('button')); if (n < 0) return; all.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); [...$('frames').children].forEach((m, i) => { m.classList.toggle('on', i === n); m.toggleAttribute('aria-hidden', i !== n); if (i !== n) m.setAttribute('aria-hidden', 'true'); }); };
+
+// clips play while they are on screen; if the phone won't start them by itself, or motion is unwelcome, a play button shows
+const button = (v) => { const box = v.parentElement; if (box.querySelector('.play')) return; const b = document.createElement('button'); b.className = 'play'; b.type = 'button'; b.setAttribute('aria-label', 'Play the clip'); b.onclick = () => { v.controls = true; v.play(); b.remove(); }; box.append(b); };
+const first = (v) => !!v.closest('.first');
+const eye = new IntersectionObserver((l) => { for (const { target: v, isIntersecting: on } of l) { if (!on) v.pause(); else if (!v.controls || first(v)) v.play()?.catch((e) => { if (e.name === 'NotAllowedError' && !first(v)) button(v); }); } }, { threshold: 0.25 });
+for (const v of document.querySelectorAll('video')) { if (calm) { v.removeAttribute('autoplay'); v.pause(); if (!first(v)) button(v); } else eye.observe(v); }
+
+const big = $('big');
+document.addEventListener('click', (e) => { const b = e.target.closest('.see'); if (!b) return; const m = b.querySelector('img'), i = new Image(); i.src = m.src; i.alt = m.alt; $('bigbox').replaceChildren(i); $('bigsay').textContent = m.alt; big.showModal(); });
+$('shut').onclick = () => big.close(); $('bigbox').onclick = () => big.close();
+}
