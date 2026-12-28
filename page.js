@@ -61,7 +61,7 @@ ask.onsubmit = async (e) => {
   e.preventDefault(); const bad = Object.keys(wrong).filter((id) => !check(id)); if (bad.length) { $(bad[0]).focus(); return; } const b = ask.querySelector('button'), v = Object.fromEntries(new FormData(ask)); if (b.disabled) return; b.disabled = true; b.textContent = 'Sending…'; told.className = 'told'; told.textContent = '';
   try {
     if (!v.botcheck) { delete v.botcheck; const r = await fetch(TO, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ ...v, name: v.name.trim(), email: v.email.trim(), message: v.message.trim() }), signal: AbortSignal.timeout(20000) }), q = await r.json().catch(() => ({})); if (!r.ok || String(q.success) !== 'true') throw new Error('not sent'); }
-    const p = document.createElement('p'); p.className = 'done'; p.tabIndex = -1; p.textContent = `Thank you, ${v.name.trim()}. Your request is on its way. Watch ${v.email.trim()} for your invite, and look in the spam folder too.`; ask.replaceChildren(p); p.focus();
+    const p = document.createElement('p'); p.className = 'done'; p.tabIndex = -1; p.textContent = `Thank you, ${v.name.trim()}. Your request is on its way. Watch ${v.email.trim()} for your invite, and look in the spam folder too. If you hear nothing within a week, write to support@picher1984.com.`; ask.replaceChildren(p); p.focus();
   } catch { b.disabled = false; b.textContent = 'Send my request'; told.className = 'told bad'; told.innerHTML = 'That didn’t go through. Try again in a minute, or write to <a href="mailto:support@picher1984.com">support@picher1984.com</a>.'; }
 };
 }
