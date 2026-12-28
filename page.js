@@ -1,5 +1,5 @@
 {
-/* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['dandd', 'drift', 'football', 'friends', 'parade', 'school', 'slide'];
+/* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['ballgame', 'dandd', 'drift', 'football', 'friends', 'hoop', 'parade', 'school', 'slide'];
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
 $('places').innerHTML = [
@@ -29,9 +29,9 @@ $('acts').innerHTML = [
   ['drive', 'Driving a muscle car through town', 'Drive around', 'Take nearly any car, pickup, motorcycle or bicycle. Friends can ride along.'],
   ['football', 'A night football game under the lights', 'Friday night football', 'Play any open position on either side, with full teams, or watch from the bleachers. The lights come on at seven.'],
   ['deer', 'Deer in the woods outside town', 'Go exploring', 'Deer in the woods, flocks of blackbirds overhead, hawks over the chatpiles, ponds and back roads.'],
-  ['', 'A Little League batter waiting on a pitch, with the other team spread over the field and the painted boards along the fence', 'Little League baseball', 'Everybody is a kid again. Take a place on the Miners or the Drillers, pitch, field, and swing when the ball gets to the plate. The computer’s kids fill in for whoever isn’t there.', 'ballgame', 'wide'],
+  ['ballgame', 'A Little League batter hits the pitch and a runner comes down the line from third to score', 'Little League baseball', 'Everybody is a kid again. Take a place on the Miners or the Drillers, pitch, field, and swing when the ball gets to the plate. The computer’s kids fill in for whoever isn’t there.', '', 'wide'],
   ['', 'Two friends eating at the D&amp;D Drive-In', 'Eat at D&amp;D', 'Have a burger, an ice cream cone or a bottle of pop with friends.', 'eat'],
-  ['', 'Shooting baskets outside the school', 'Baskets, pool and arcade games', 'Shoot baskets by the school, or play eight ball and two arcade machines at the pool hall. The town keeps the best scores.', 'hoop'],
+  ['hoop', 'A boy in a letterman jacket makes two shots in a row at the hoop by the school', 'Baskets, pool and arcade games', 'Shoot baskets by the school, or play eight ball and two arcade machines at the pool hall. The town keeps the best scores.'],
   ['', 'A car with its lights on in the evening', 'Cruise with the radio on', 'Turn on the radio in any car and a small YouTube window plays real hits from 1980 to 1986.', 'cruise'],
 ].map(([f, alt, t, s, still, wide]) => still ? `<div class="${wide ?? ''}"><figure><button class="see" type="button"><img src="media/${still}.jpg" alt="${alt}" loading="lazy" width="1600" height="900"></button></figure><h3>${t}</h3><p>${s}</p></div>` : `<div class="${wide ?? ''}"><figure class="clip"><video data-v="${f}" muted loop playsinline preload="none" poster="media/${f}.jpg" aria-label="${alt}">${LIGHT.includes(f) ? `<source src="media/${f}-s.mp4" type="video/mp4" media="(max-width:1000px)">` : ''}<source src="media/${f}.mp4${f === 'drift' ? '?2' : ''}" type="video/mp4"></video></figure><h3>${t}</h3><p>${s}</p></div>`).join('');
 $('feasts').innerHTML = [['halloween', 'Trick-or-treaters dressed as a witch, a robot, a pumpkin and a ghost in front of a porch', 'Halloween'], ['xmas', 'A brick house in the snow with Christmas lights along the roof', 'Christmas'], ['fourth', 'Fireworks over a chatpile', 'Fourth of July']].map((q) => pic(...q)).join('');
@@ -67,6 +67,10 @@ ask.onsubmit = async (e) => {
     const p = document.createElement('p'); p.className = 'done'; p.tabIndex = -1; p.textContent = `Thank you, ${v.name.trim()}. Your request is on its way. Watch ${v.email.trim()} for your invite, and look in the spam folder too. If you hear nothing within a week, write to support@picher1984.com.`; ask.replaceChildren(p); p.focus();
   } catch { b.disabled = false; b.textContent = 'Send my request'; told.className = 'told bad'; told.innerHTML = 'That didn’t go through. Try again in a minute, or write to <a href="mailto:support@picher1984.com">support@picher1984.com</a>.'; }
 };
+// the form is folded away until somebody asks for it, and a refresh folds it away again; a link sent to a friend still opens it
+const box = $('askbox'), again = performance.getEntriesByType('navigation')[0]?.type === 'reload', unfold = () => { box.open = true; $('invite').scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); $('ask-name')?.focus({ preventScroll: true }); };
+for (const a of document.querySelectorAll('a[href="#invite"]')) a.onclick = (e) => { e.preventDefault(); unfold(); };
+if (location.hash === '#invite') { history.replaceState(null, '', location.pathname + location.search); if (!again) unfold(); }
 // the pictures are put in after the page opens, so a link to one part of it has to be followed again
 if (/^#[\w-]+$/.test(location.hash)) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }

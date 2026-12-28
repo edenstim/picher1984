@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap">
-<link rel="stylesheet" href="style.css?4">
+<link rel="stylesheet" href="style.css?5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -76,7 +76,7 @@
   <div class="three">
     <div><h3>Talk</h3><p>Type to people nearby, to the whole town, or privately to a friend. Wave, dance, sit down a while, or eat a burger together at D&amp;D.</p></div>
     <div><h3>Plan a get-together</h3><p>Pick a place, a day and a time. Everybody sees it in their own time zone.</p></div>
-    <div><h3>Leave a memory</h3><p>Stand where it happened, write what you remember and add your own pictures. When several people remember the same place, one marker holds them all, and you look through them person by person. A trail leads from one memory to the next.</p></div>
+    <div><h3>Leave a memory</h3><p>Stand where it happened, write what you remember and add your own pictures. You choose who sees it: share it with all players and it stays there for good, or keep it from players. Both help shape how the town looks. When several people remember the same place, one marker holds them all, and you look through them person by person. A trail leads from one memory to the next.</p></div>
     <div><h3>Take a group photo</h3><p>Line up in front of the school, look at the camera, and everybody gets a copy to save.</p></div>
     <div><h3>Find your class</h3><p>Every class year has its own page. Houses do too, so you can say which one your family lived in.</p></div>
     <div><h3>Remember those we’ve lost</h3><p>Add a name and a few words to the remembrance wall.</p></div>
@@ -86,18 +86,19 @@
 
 <section class="page" id="invite">
   <h2>Ask for an invite</h2>
+  <p class="lead">Tell us who you are and where to send your invite code. A person reads every request.</p>
+  <details id="askbox"><summary><span class="shut">Fill in the short form</span><span class="open">Close the form</span></summary>
   <form id="ask" action="https://api.web3forms.com/submit" method="post" novalidate>
     <input type="hidden" name="access_key" value="44f492b2-2e80-420d-9cbd-edbb7526dd81"><input type="hidden" name="subject" value="Invite request for Picher 1984"><input type="hidden" name="from_name" value="Picher 1984 website">
-    <p class="lead">Tell us who you are and where to send your invite code. A person reads every request.</p>
     <p><label for="ask-name">Your name</label><input id="ask-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="ask-name-no"><span class="no" id="ask-name-no"></span></p>
     <p><label for="ask-email">Your email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="ask-email-no"><span class="no" id="ask-email-no"></span></p>
-    <p><label for="ask-how">How did you know Picher?</label><textarea id="ask-how" name="message" rows="4" maxlength="1000" required placeholder="Lived there, went to school there, had family there" aria-describedby="ask-how-no"></textarea><span class="no" id="ask-how-no"></span></p>
+    <p class="all"><label for="ask-how">How did you know Picher?</label><textarea id="ask-how" name="message" rows="4" maxlength="1000" required placeholder="Lived there, went to school there, had family there" aria-describedby="ask-how-no"></textarea><span class="no" id="ask-how-no"></span></p>
     <p class="trap" aria-hidden="true"><label for="ask-more">Leave this empty</label><input id="ask-more" name="botcheck" tabindex="-1" autocomplete="off"></p>
     <button type="submit">Send my request</button>
     <p class="small">Your email is used only to answer you. A form service called Web3Forms passes your request along and may keep a copy for up to three years.</p>
     <p class="told" role="status"></p>
-    <p class="small">You can also write to <a href="mailto:support@picher1984.com">support@picher1984.com</a>.</p>
-  </form>
+  </form></details>
+  <p class="small">You can also write to <a href="mailto:support@picher1984.com">support@picher1984.com</a>.</p>
 </section>
 
 <section class="page" id="play">
@@ -134,7 +135,7 @@
 </main>
 <footer><p><a href="mailto:support@picher1984.com">support@picher1984.com</a></p><p>A home-made project by a former resident to remember Picher, Oklahoma. It is not connected to any city, tribe, school or government agency. All pictures and clips were taken in the game.</p><p>Aerial photos and terrain: U.S. Geological Survey. Map data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Surfaces and skies: Poly Haven and ambientCG. People: Microsoft Rocketbox and MakeHuman, with clothes and hair by its community. Most sounds, and the songs on the car radio, were made with ElevenLabs.</p></footer>
 <dialog id="big" aria-label="Larger picture"><button id="shut" type="button">Close</button><div id="bigbox"></div><p id="bigsay"></p></dialog>
-<script src="page.js?9"></script>
+<script src="page.js?10"></script>
 <script data-goatcounter="https://picher1984.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
