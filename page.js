@@ -64,4 +64,6 @@ ask.onsubmit = async (e) => {
     const p = document.createElement('p'); p.className = 'done'; p.tabIndex = -1; p.textContent = `Thank you, ${v.name.trim()}. Your request is on its way. Watch ${v.email.trim()} for your invite, and look in the spam folder too. If you hear nothing within a week, write to support@picher1984.com.`; ask.replaceChildren(p); p.focus();
   } catch { b.disabled = false; b.textContent = 'Send my request'; told.className = 'told bad'; told.innerHTML = 'That didn’t go through. Try again in a minute, or write to <a href="mailto:support@picher1984.com">support@picher1984.com</a>.'; }
 };
+// the pictures are put in after the page opens, so a link to one part of it has to be followed again
+if (/^#[\w-]+$/.test(location.hash)) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }
