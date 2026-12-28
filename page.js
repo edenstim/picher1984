@@ -12,6 +12,7 @@ $('places').innerHTML = [
   ['field', 'Inside the field, with the rock wall, the gate and the white Picher Gorillas building', 'Inside the field, by the rock wall'],
   ['gym', 'The gym on A Street, white with a long green roof, Picher-Cardin High School and home of the Gorillas painted across the front', 'The gym on A Street'],
   ['carbath', 'The brown brick car wash on Connell with Car Bath in yellow letters and the water tower behind it', 'The Car Bath on Connell'],
+  ['ballfield', 'The baseball field, with painted boards of local businesses along the outfield fence and a chatpile behind it', 'The baseball field, with the local businesses’ boards on the fence', 'full'],
   ['wall', 'A tall chatpile with one side dug away, showing layers of gravel, gullies and a pinnacle on the rim', 'The south Connell chatpile, looking west', 'full'],
   ['fuzzy', 'Fuzzy’s, a tin building with wagon wheels out front', 'Fuzzy’s'],
   ['lion', 'Lion Supply on Main Street with a bottle machine by the door', 'Lion Supply'],
