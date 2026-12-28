@@ -31,7 +31,7 @@
     <div><h1>A free gathering place for Picher residents and friends</h1><p class="maker">Made by a former Picher resident, not a company.</p></div>
     <div><p>Our town is gone, but you can still walk its streets. This is Picher, Oklahoma, as it was in 1984. Meet old friends and neighbors there, on your phone or computer.</p>
     <p><b>Your memories and pictures shape the town.</b> Add what you remember and the photos you kept right in the game, and the town gets built to match.</p>
-    <p class="soon">Not open yet. To ask for an invite, write to <a href="mailto:support@picher1984.com">support@picher1984.com</a></p></div>
+    <p class="soon">Not open yet, but you can get in line. <a class="ask" href="#invite">Ask for an invite</a></p></div>
   </div>
   <div class="pair">
     <figure><video data-v="school" autoplay muted loop playsinline preload="metadata" poster="media/school.jpg" aria-label="The old Picher high school seen from across the lot, with people standing around talking"><source src="media/school.mp4" type="video/mp4"></video><figcaption>The high school</figcaption></figure>
@@ -84,10 +84,24 @@
   <div class="screens" id="screens"></div>
 </section>
 
+<section class="page" id="invite">
+  <h2>Ask for an invite</h2>
+  <form id="ask" novalidate>
+    <p class="lead">Tell us who you are and where to send your invite code. A person reads every request.</p>
+    <p><label for="ask-name">Your name</label><input id="ask-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="ask-name-no"><span class="no" id="ask-name-no"></span></p>
+    <p><label for="ask-email">Your email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="ask-email-no"><span class="no" id="ask-email-no"></span></p>
+    <p><label for="ask-how">How did you know Picher?</label><textarea id="ask-how" name="message" rows="4" maxlength="1000" required placeholder="Lived there, went to school there, had family there" aria-describedby="ask-how-no"></textarea><span class="no" id="ask-how-no"></span></p>
+    <p class="trap" aria-hidden="true"><label for="ask-more">Leave this empty</label><input id="ask-more" name="_honey" tabindex="-1" autocomplete="off"></p>
+    <button type="submit">Send my request</button>
+    <p class="small">Your email is used only to answer you. A form service called FormSubmit passes your request along and keeps a copy for 30 days.</p>
+    <p class="told" role="status"></p>
+  </form>
+</section>
+
 <section class="page" id="play">
   <h2>How to play</h2>
   <ol>
-    <li><h3>Ask for an invite</h3><p>Write to <a href="mailto:support@picher1984.com">support@picher1984.com</a> and say how you knew Picher. You’ll get a link, or a code of twelve letters and numbers.</p></li>
+    <li><h3>Ask for an invite</h3><p><a href="#invite">Fill in the short form</a> and say how you knew Picher. You’ll get a link, or a code of twelve letters and numbers, by email.</p></li>
     <li><h3>Make an account</h3><p>Pick a user name and password. Write down the recovery code you’re shown. It gets you back in if you forget your password.</p></li>
     <li><h3>Make yourself</h3><p>Start from somebody ready-made, or set your own face, build, hair and clothes.</p></li>
     <li><h3>Walk into town</h3><p>You start on Connell and can go anywhere from there. There’s nothing to install, and you can’t lose or get hurt.</p></li>
