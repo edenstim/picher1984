@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap">
-<link rel="stylesheet" href="style.css?2">
+<link rel="stylesheet" href="style.css?3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -86,14 +86,15 @@
 
 <section class="page" id="invite">
   <h2>Ask for an invite</h2>
-  <form id="ask" action="https://formsubmit.co/support@picher1984.com" method="post" novalidate>
+  <form id="ask" action="https://api.web3forms.com/submit" method="post" novalidate>
+    <input type="hidden" name="access_key" value="44f492b2-2e80-420d-9cbd-edbb7526dd81"><input type="hidden" name="subject" value="Invite request for Picher 1984"><input type="hidden" name="from_name" value="Picher 1984 website">
     <p class="lead">Tell us who you are and where to send your invite code. A person reads every request.</p>
     <p><label for="ask-name">Your name</label><input id="ask-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="ask-name-no"><span class="no" id="ask-name-no"></span></p>
     <p><label for="ask-email">Your email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="ask-email-no"><span class="no" id="ask-email-no"></span></p>
     <p><label for="ask-how">How did you know Picher?</label><textarea id="ask-how" name="message" rows="4" maxlength="1000" required placeholder="Lived there, went to school there, had family there" aria-describedby="ask-how-no"></textarea><span class="no" id="ask-how-no"></span></p>
-    <p class="trap" aria-hidden="true"><label for="ask-more">Leave this empty</label><input id="ask-more" name="_honey" tabindex="-1" autocomplete="off"></p>
+    <p class="trap" aria-hidden="true"><label for="ask-more">Leave this empty</label><input id="ask-more" name="botcheck" tabindex="-1" autocomplete="off"></p>
     <button type="submit">Send my request</button>
-    <p class="small">Your email is used only to answer you. A form service called FormSubmit passes your request along and keeps a copy for 30 days.</p>
+    <p class="small">Your email is used only to answer you. A form service called Web3Forms passes your request along and may keep a copy for up to three years.</p>
     <p class="told" role="status"></p>
   </form>
 </section>
@@ -132,7 +133,7 @@
 </main>
 <footer><p><a href="mailto:support@picher1984.com">support@picher1984.com</a></p><p>A home-made project by a former resident to remember Picher, Oklahoma. It is not connected to any city, tribe, school or government agency. All pictures and clips were taken in the game.</p><p>Aerial photos and terrain: U.S. Geological Survey. Map data: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Surfaces and skies: Poly Haven and ambientCG. People: Microsoft Rocketbox and MakeHuman, with clothes and hair by its community. Most sounds, and the songs on the car radio, were made with ElevenLabs.</p></footer>
 <dialog id="big" aria-label="Larger picture"><button id="shut" type="button">Close</button><div id="bigbox"></div><p id="bigsay"></p></dialog>
-<script src="page.js?2"></script>
+<script src="page.js?3"></script>
 <script data-goatcounter="https://picher1984.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

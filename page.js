@@ -53,14 +53,14 @@ document.addEventListener('click', (e) => { const b = e.target.closest('.see'); 
 $('shut').onclick = () => big.close(); $('bigbox').onclick = () => big.close();
 
 // asking for an invite: a form service sends it on by email, since these pages have no server of their own
-const ask = $('ask'), TO = 'https://formsubmit.co/ajax/support@picher1984.com', told = ask.querySelector('.told');
+const ask = $('ask'), TO = ask.action, told = ask.querySelector('.told');
 const wrong = { 'ask-name': (v) => v ? '' : 'Please enter your name.', 'ask-email': (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter an email address, like name@example.com.', 'ask-how': (v) => v ? '' : 'Please say a little about how you knew Picher.' };
 const check = (id) => { const i = $(id), t = wrong[id](i.value.trim()); i.setAttribute('aria-invalid', !!t); $(id + '-no').textContent = t; return !t; };
 for (const id of Object.keys(wrong)) $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id); });
 ask.onsubmit = async (e) => {
   e.preventDefault(); const bad = Object.keys(wrong).filter((id) => !check(id)); if (bad.length) { $(bad[0]).focus(); return; } const b = ask.querySelector('button'), v = Object.fromEntries(new FormData(ask)); if (b.disabled) return; b.disabled = true; b.textContent = 'Sending…'; told.className = 'told'; told.textContent = '';
   try {
-    if (!v._honey) { const r = await fetch(TO, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ name: v.name.trim(), email: v.email.trim(), message: v.message.trim(), _subject: 'Invite request for Picher 1984', _replyto: v.email.trim(), _template: 'table' }), signal: AbortSignal.timeout(20000) }), q = await r.json().catch(() => ({})); if (!r.ok || String(q.success) !== 'true') throw new Error('not sent'); }
+    if (!v.botcheck) { delete v.botcheck; const r = await fetch(TO, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ ...v, name: v.name.trim(), email: v.email.trim(), message: v.message.trim() }), signal: AbortSignal.timeout(20000) }), q = await r.json().catch(() => ({})); if (!r.ok || String(q.success) !== 'true') throw new Error('not sent'); }
     const p = document.createElement('p'); p.className = 'done'; p.tabIndex = -1; p.textContent = `Thank you, ${v.name.trim()}. Your request is on its way. Watch ${v.email.trim()} for your invite, and look in the spam folder too.`; ask.replaceChildren(p); p.focus();
   } catch { b.disabled = false; b.textContent = 'Send my request'; told.className = 'told bad'; told.innerHTML = 'That didn’t go through. Try again in a minute, or write to <a href="mailto:support@picher1984.com">support@picher1984.com</a>.'; }
 };
