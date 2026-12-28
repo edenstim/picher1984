@@ -16,7 +16,7 @@ $('places').innerHTML = [
   ['lion', 'Lion Supply on Main Street with a bottle machine by the door', 'Lion Supply'],
   ['cavein', 'A round cave-in partly filled with water in the flat chat by a chatpile', 'A cave-in out by the chatpiles'],
   ['ruins', 'Rows of broken concrete footings standing on flat chat', 'What was left of a mill'],
-  ['pile', 'View over the town from the top of the tallest chatpile', 'From the top of the chatpile', 'full'],
+  ['pile', 'View over the town from the top of a tall chatpile', 'From the top of the chatpile', 'full'],
   ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
   ['tower', 'The white Picher water tower beside a pond', 'The water tower'],
   ['flock', 'A big flock of blackbirds wheeling in the evening sky over town, with chatpiles behind', 'Blackbirds over town in the fall', 'full'],
