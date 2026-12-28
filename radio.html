@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>80s station</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}p{margin:0;padding:16px;color:#fff;font:15px/1.4 system-ui,sans-serif}a{color:#ffc83d}</style>
+</head>
+<body>
+<script>
+// The game's 80s station, for a game opened by a number address: YouTube plays only on pages that have a name.
+// This holds YouTube's own player and passes word between it and the game around it.
+const HOME = 'https://www.youtube-nocookie.com', q = new URLSearchParams(location.search), ids = (q.get('v') || '').split(',').filter((v) => /^[\w-]{11}$/.test(v)).slice(0, 120);
+if (window.parent === window || !ids.length) document.body.innerHTML = '<p>This is the radio inside the game. <a href="/">See the game</a></p>';
+else {
+  const f = document.createElement('iframe'), p = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', loop: '1', enablejsapi: '1', origin: location.origin, playlist: ids.slice(1).concat(ids[0]).join(',') });
+  if (q.get('mute') === '1') p.set('mute', '1');
+  f.title = 'YouTube player'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = `${HOME}/embed/${ids[0]}?${p}`;
+  addEventListener('message', (e) => {
+    if (typeof e.data !== 'string') return;
+    if (e.source === window.parent) f.contentWindow.postMessage(e.data, HOME);
+    else if (e.source === f.contentWindow && e.origin === HOME) window.parent.postMessage(e.data, '*');
+  });
+  document.body.append(f);
+}
+</script>
+</body>
+</html>
