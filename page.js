@@ -1,7 +1,7 @@
 {
 /* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['ballgame', 'dandd', 'drift', 'drive', 'football', 'friends', 'gymgame', 'hoop', 'parade', 'school', 'slide'];
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const AGAIN = { friends: 2, drift: 3, dandd: 2, school: 2, drive: 2, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 5, gymgame: 5, hoop: 2, xmas: 2, deer: 2, 'make-clothes': 2, 'make-hair': 2, 'make-face': 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
+const AGAIN = { friends: 2, drift: 3, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 5, gymgame: 5, hoop: 2, xmas: 2, deer: 2, 'make-clothes': 2, 'make-hair': 2, 'make-face': 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
 const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg${late(f)}" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
 $('places').innerHTML = [
   ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
@@ -27,7 +27,7 @@ $('places').innerHTML = [
 ].map((q) => pic(...q)).join('');
 $('acts').innerHTML = [
   ['drift', 'A blue sedan sliding sideways through a snowy intersection on Connell, leaving curved tire tracks behind it', 'Slide through the snow', 'Hold the emergency brake in a turn and the tail comes around. It works on dry streets too, but snow makes it easy. In winter there are slick patches of ice on the streets, and the ponds freeze hard enough to walk on. Snowmen turn up in a few front yards, and kids sled down the chatpiles and climb back up to go again.'],
-  ['drive', 'Driving a muscle car through town', 'Drive around', 'Take nearly any car, pickup, motorcycle or bicycle. Friends can ride along, and a crash leaves real dents.'],
+  ['drive', 'Driving an orange 1969 fastback past the stores downtown', 'Drive around', 'Late-sixties fastbacks, two-tone pickups, motorcycles, bicycles: take nearly any of them. Friends can ride along, and a crash leaves real dents.'],
   ['', 'A car with its lights on in the evening', 'Cruise with the radio on', 'Turn on the radio in any car and a small YouTube window plays real hits from 1980 to 1986, and a few older favorites.', 'cruise'],
   ['football', 'A Picher quarterback throws deep under the lights and the end runs it in for a touchdown', 'Friday night football', 'Play any open position on either side, with full teams. Throw it soft or hard, cut, spin, break a tackle or dive for one, or just watch from the bleachers. The lights come on at seven.'],
   ['ballgame', 'A Little League batter hits the pitch and a runner comes down the line from third to score', 'Little League baseball', 'Everybody is a kid again. Take a place on the Miners or the Drillers. Throw a fastball, a curve or a slow ball, swing away or bunt, steal a base, slide in, or dive for one in the field. The computer’s kids fill in for whoever isn’t there.'],
