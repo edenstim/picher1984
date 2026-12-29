@@ -47,3 +47,4 @@ dialog{border:0;padding:0;background:#0a0b0d;color:#fff;width:100vw;max-width:no
 @media(max-width:600px){.acts .wide video{aspect-ratio:16/9}.name{font-size:21px}nav a{font-size:16px;padding-inline:8px}nav a:nth-child(3),nav a:nth-child(4){display:none}.scene{min-height:112vw}.pair{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:58vw 36vw;height:auto}.pair figure:first-child{grid-row:auto;grid-column:1/-1}.pair figcaption{font-size:19px!important;padding:26px 11px 9px!important}.over{padding-top:110px}ol{grid-template-columns:minmax(0,1fr)}.wall figcaption{font-size:19px;padding:30px 11px 9px}.pick button{padding-inline:14px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frames img{transition:none}}
 .acts .wide img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 62%}@media(max-width:600px){.acts .wide img{aspect-ratio:16/9}}
+.acts .wide video[data-v=gymgame]{object-position:50% 28%}
