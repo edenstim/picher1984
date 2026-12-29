@@ -1,7 +1,7 @@
 {
 /* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['ballgame', 'dandd', 'drift', 'football', 'friends', 'gymgame', 'hoop', 'parade', 'school', 'slide'];
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const AGAIN = { drift: 2, ballgame: 3, football: 2, hoop: 2, xmas: 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
+const AGAIN = { drift: 2, ballgame: 3, football: 2, gymgame: 2, hoop: 2, xmas: 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
 const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg${late(f)}" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
 $('places').innerHTML = [
   ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
