@@ -20,6 +20,9 @@ $('places').innerHTML = [
   ['cavein', 'A round cave-in partly filled with water in the flat chat by a chatpile', 'A cave-in out by the chatpiles'],
   ['ruins', 'Rows of broken concrete footings standing on flat chat', 'What was left of a mill'],
   ['pile', 'View over the town from the top of a tall chatpile', 'From the top of the chatpile', 'full'],
+  ['bridge', 'An old concrete bridge with railings, a creek running under it, and chatpiles behind', 'The old bridge over the creek', 'full'],
+  ['raft', 'Four boys drifting across a pond on a homemade raft of white foam blocks and boards', 'Kids on a homemade raft'],
+  ['sandlot', 'Boys playing flag football on an empty lot, with a man at quarterback', 'Flag football'],
   ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
   ['tower', 'The white Picher water tower beside a pond', 'The water tower'],
   ['flock', 'A big flock of blackbirds wheeling in the evening sky over town, with chatpiles behind', 'Blackbirds over town in the fall', 'full'],
@@ -27,7 +30,7 @@ $('places').innerHTML = [
 ].map((q) => pic(...q)).join('');
 $('acts').innerHTML = [
   ['drift', 'A blue sedan sliding sideways through a snowy intersection on Connell, leaving curved tire tracks behind it', 'Slide through the snow', 'Hold the emergency brake in a turn and the tail comes around. It works on dry streets too, but snow makes it easy. In winter there are slick patches of ice on the streets, and the ponds freeze hard enough to walk on. Snowmen turn up in a few front yards, and kids sled down the chatpiles and climb back up to go again.'],
-  ['drive', 'Driving an orange 1969 fastback past the stores downtown', 'Drive around', 'Late-sixties fastbacks, two-tone pickups, motorcycles, bicycles: take nearly any of them. Friends can ride along, and a crash leaves real dents.'],
+  ['drive', 'Driving an orange 1969 fastback past the stores downtown', 'Drive around', 'Late-sixties fastbacks, two-tone pickups, motorcycles, bicycles: take nearly any of them. Friends can ride along, a crash leaves real dents, and people on foot jump out of the way when they can.'],
   ['', 'A car with its lights on in the evening', 'Cruise with the radio on', 'Turn on the radio in any car and a small YouTube window plays real hits from 1980 to 1986, and a few older favorites.', 'cruise'],
   ['football', 'A Picher quarterback throws deep under the lights and the end runs it in for a touchdown', 'Friday night football', 'Play any open position on either side, with full teams. Throw it soft or hard, cut, spin, break a tackle or dive for one, or just watch from the bleachers. The lights come on at seven.'],
   ['ballgame', 'A Little League batter hits the pitch and a runner comes down the line from third to score', 'Little League baseball', 'Everybody is a kid again. Take a place on the Miners or the Drillers. Throw a fastball, a curve or a slow ball, swing away or bunt, steal a base, slide in, or dive for one in the field. The computer’s kids fill in for whoever isn’t there.'],
