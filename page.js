@@ -20,7 +20,7 @@ $('places').innerHTML = [
   ['cavein', 'A round cave-in partly filled with water in the flat chat by a chatpile', 'A cave-in out by the chatpiles'],
   ['ruins', 'Rows of broken concrete footings standing on flat chat', 'What was left of a mill'],
   ['pile', 'View over the town from the top of a tall chatpile', 'From the top of the chatpile', 'full'],
-  ['bridge', 'The road going over an old bridge with concrete railings, a creek on either side and a big chatpile right behind it', 'The old bridge with the concrete railings', 'full'],
+  ['bridge', 'The road going over an old bridge with concrete railings, a creek on either side and a big chatpile right behind it', 'Mineral Heights Hill Bridge', 'full'],
   ['raft', 'Four boys drifting across a pond on a homemade raft of white foam blocks and boards', 'Kids on a homemade raft'],
   ['sandlot', 'Boys playing flag football on an empty lot, with a man at quarterback', 'Flag football'],
   ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
