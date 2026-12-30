@@ -1,7 +1,7 @@
 {
 /* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['ballgame', 'dandd', 'deer', 'drift', 'drive', 'football', 'friends', 'gymgame', 'hoop', 'parade', 'school', 'slide'];
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const AGAIN = { friends: 2, drift: 3, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 5, gymgame: 5, hoop: 2, xmas: 2, deer: 3, 'make-clothes': 2, 'make-hair': 2, 'make-face': 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
+const AGAIN = { bridge: 2, friends: 2, drift: 3, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 5, gymgame: 5, hoop: 2, xmas: 2, deer: 3, 'make-clothes': 2, 'make-hair': 2, 'make-face': 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
 const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg${late(f)}" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
 $('places').innerHTML = [
   ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
@@ -20,7 +20,7 @@ $('places').innerHTML = [
   ['cavein', 'A round cave-in partly filled with water in the flat chat by a chatpile', 'A cave-in out by the chatpiles'],
   ['ruins', 'Rows of broken concrete footings standing on flat chat', 'What was left of a mill'],
   ['pile', 'View over the town from the top of a tall chatpile', 'From the top of the chatpile', 'full'],
-  ['bridge', 'An old concrete bridge with railings, a creek running under it, and chatpiles behind', 'The old bridge over the creek', 'full'],
+  ['bridge', 'The road going over an old bridge with concrete railings, a creek on either side and a big chatpile right behind it', 'The old bridge with the concrete railings', 'full'],
   ['raft', 'Four boys drifting across a pond on a homemade raft of white foam blocks and boards', 'Kids on a homemade raft'],
   ['sandlot', 'Boys playing flag football on an empty lot, with a man at quarterback', 'Flag football'],
   ['funeral', 'The long brick front of Paul Thomas Funeral Home', 'Paul Thomas Funeral Home'],
