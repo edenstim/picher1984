@@ -15,7 +15,7 @@
 const HOME = 'https://www.youtube-nocookie.com', q = new URLSearchParams(location.search), ids = (q.get('v') || '').split(',').filter((v) => /^[\w-]{11}$/.test(v)).slice(0, 120);
 if (window.parent === window || !ids.length) document.body.innerHTML = '<p>This is the radio inside the game. <a href="/">See the game</a></p>';
 else {
-  const f = document.createElement('iframe'), p = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', loop: '1', enablejsapi: '1', origin: location.origin, playlist: ids.slice(1).join(',') });
+  const f = document.createElement('iframe'), p = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', loop: '1', enablejsapi: '1', origin: location.origin, playlist: ids.join(',') });
   if (q.get('mute') === '1') p.set('mute', '1');
   f.title = 'YouTube player'; f.setAttribute('scrolling', 'no'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = `${HOME}/embed/${ids[0]}?${p}`;
   addEventListener('message', (e) => {
