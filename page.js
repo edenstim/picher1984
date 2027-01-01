@@ -1,7 +1,7 @@
 {
 /* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['ballgame', 'dandd', 'deer', 'drift', 'drive', 'football', 'friends', 'gymgame', 'hoop', 'parade', 'school', 'slide'];
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const AGAIN = { bridge: 2, friends: 2, drift: 4, home: 2, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 6, gymgame: 5, hoop: 2, xmas: 2, deer: 3, 'make-clothes': 2, 'make-hair': 2, 'make-face': 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
+const AGAIN = { bridge: 2, friends: 2, drift: 5, home: 2, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 6, gymgame: 5, hoop: 2, xmas: 2, deer: 3, 'make-clothes': 2, 'make-hair': 2, 'make-face': 2 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
 const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg${late(f)}" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
 $('places').innerHTML = [
   ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
@@ -29,7 +29,7 @@ $('places').innerHTML = [
   ['home', 'A brick house on the left with a maroon coupe parked on the grass, and chatpiles rising past the end of the street', 'Home', 'full'],
 ].map((q) => pic(...q)).join('');
 $('acts').innerHTML = [
-  ['drift', 'A maroon coupe sliding sideways through a snowy intersection on Connell, leaving curved tire tracks behind it', 'Slide through the snow', 'Hold the emergency brake in a turn and the tail comes around. It works on dry streets too, but snow makes it easy. In winter there are slick patches of ice on the streets, and the ponds freeze hard enough to walk on. Snowmen turn up in a few front yards, and kids sled down the chatpiles and climb back up to go again.'],
+  ['drift', 'A maroon coupe sliding sideways down snowy Connell past the bingo hall, then swinging its tail the other way and stopping across the road', 'Slide through the snow', 'Hold the emergency brake in a turn and the tail comes around. It works on dry streets too, but snow makes it easy. In winter there are slick patches of ice on the streets, and the ponds freeze hard enough to walk on. Snowmen turn up in a few front yards, and kids sled down the chatpiles and climb back up to go again.'],
   ['drive', 'Driving an orange 1969 fastback past the stores downtown', 'Drive around', 'Late-sixties fastbacks, two-tone pickups, motorcycles, bicycles: take nearly any of them. Friends can ride along, a crash leaves real dents, and people on foot jump out of the way when they can.'],
   ['', 'A car with its lights on in the evening', 'Cruise with the radio on', 'Turn on the radio in any car and a small YouTube window plays real hits of the 80s, and a few older favorites.', 'cruise'],
   ['football', 'A Picher quarterback throws deep under the lights and the end runs it in for a touchdown', 'Friday night football', 'Play any open position on either side, with full teams. Throw it soft or hard, cut, spin, break a tackle or dive for one, or just watch from the bleachers. The lights come on at seven.'],
