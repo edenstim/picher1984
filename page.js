@@ -1,7 +1,7 @@
 {
 /* clips with a smaller copy, name-s.mp4, for phones */ const LIGHT = ['ballgame', 'dandd', 'deer', 'drift', 'drive', 'football', 'friends', 'gymgame', 'hoop', 'parade', 'school', 'slide'];
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const AGAIN = { bridge: 2, friends: 2, drift: 5, home: 2, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 6, gymgame: 5, hoop: 2, xmas: 2, deer: 3, 'make-clothes': 3, 'make-hair': 3, 'make-face': 3 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
+const AGAIN = { bridge: 2, friends: 2, drift: 5, home: 2, dandd: 2, school: 2, drive: 3, eat: 2, cruise: 2, crowd: 2, fourway: 2, 'phone-street': 2, 'phone-pile': 2, 'phone-drive': 2, ballgame: 5, football: 6, gymgame: 5, hoop: 2, xmas: 2, deer: 3, 'make-clothes': 4, 'make-hair': 4, 'make-face': 4, 'make-mix': 4 } /* made again: a new address, so nobody is shown the old one */, late = (f) => (AGAIN[f] ? `?${AGAIN[f]}` : '');
 const pic = (f, alt, cap, cls = '') => `<figure class="${cls}"><button class="see" type="button"><img src="media/${f}.jpg${late(f)}" alt="${alt}" loading="lazy" width="1600" height="900"></button><figcaption>${cap}</figcaption></figure>`;
 $('places').innerHTML = [
   ['fourway', 'The four-way stop at Connell and 3rd with the bank and the bingo hall', 'Four-way stop, bank and bingo hall'],
